@@ -2,6 +2,7 @@
 
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useRef } from "react";
+import { WORLD_DOTS } from "@/components/worldDots";
 
 /*
  * A survey plot of the named sourcing markets, drawn on an
@@ -53,8 +54,21 @@ export default function SourcingPlot() {
         Routes from China, Indonesia, Vietnam, Malaysia, Thailand and selected European markets to project delivery in India.
       </desc>
 
+      {/* Land: a dot map from Natural Earth coastlines */}
+      <motion.path
+        d={WORLD_DOTS}
+        fill="none"
+        stroke="#B9AB98"
+        strokeWidth="3.1"
+        strokeLinecap="round"
+        initial={reduce ? false : { opacity: 0 }}
+        animate={draw ? { opacity: 1 } : undefined}
+        transition={{ duration: 1.2, ease: "easeOut" }}
+        aria-hidden="true"
+      />
+
       {/* Graticule */}
-      <g stroke="rgba(17,17,17,0.09)" strokeWidth="1">
+      <g stroke="rgba(17,17,17,0.05)" strokeWidth="1">
         {meridians.map((m) => (
           <line key={`m${m}`} x1={lon(m)} y1={0} x2={lon(m)} y2={H} />
         ))}

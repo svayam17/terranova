@@ -75,6 +75,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
                 <p className="t-h3 mt-2">{value}</p>
               </div>
             ))}
+            {project.photoCredit ? (
+              <p className="t-small pt-5 text-charcoal/50">Photo: {project.photoCredit}</p>
+            ) : null}
           </Stagger>
         </div>
       </section>

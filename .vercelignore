@@ -1,0 +1,11 @@
+.claude
+.impeccable
+.playwright-mcp
+.agents
+.codex
+design-references
+skills-lock.json
+PRODUCT.md
+.next
+node_modules
+.env*

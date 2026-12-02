@@ -145,8 +145,8 @@ export const projects = [
     productUsed: "Stone Flooring",
     description:
       "Stone flooring supplied for Cheval Blanc Randheli, the luxury island resort in the Maldives.",
-    image:
-      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1800&q=88"
+    image: "/projects/cheval-blanc-randheli.jpg",
+    photoCredit: "Cheval Blanc Randheli / Oliver Fly"
   },
 
   {
@@ -158,8 +158,8 @@ export const projects = [
     productUsed: "Curved Engineering Wood Flooring",
     description:
       "Unique curved engineering wood flooring supplied for IHCL's SeleQtions Jaagir Manor Dudhwa.",
-    image:
-      "https://images.unsplash.com/photo-1615875605825-5eb9bb5d52ac?auto=format&fit=crop&w=1800&q=88"
+    image: "/projects/jaagir-manor-dudhwa.jpg",
+    photoCredit: "IHCL SeleQtions"
   },
 
   {
@@ -171,8 +171,8 @@ export const projects = [
     productUsed: "WPC Deck Flooring",
     description:
       "WPC decking supplied for Taj Convention Goa.",
-    image:
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1800&q=88"
+    image: "/projects/taj-convention-goa.jpg",
+    photoCredit: "Taj Hotels"
   },
 
   {
@@ -184,8 +184,8 @@ export const projects = [
     productUsed: "Engineering Wood Flooring",
     description:
       "Engineering wood flooring supplied for Taj Cidade de Goa.",
-    image:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=88"
+    image: "/projects/taj-cidade-de-goa.jpg",
+    photoCredit: "Taj Hotels"
   },
 
   {
@@ -197,8 +197,8 @@ export const projects = [
     productUsed: "Glass Mosaics",
     description:
       "Glass mosaics supplied for Hyatt Regency Dehradun.",
-    image:
-      "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1800&q=88"
+    image: "/projects/hyatt-regency-dehradun.jpg",
+    photoCredit: "Hyatt Newsroom"
   },
 
   {
@@ -210,8 +210,8 @@ export const projects = [
     productUsed: "Laminate Flooring",
     description:
       "Laminate wood flooring supplied for The Hablis, Chennai.",
-    image:
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1800&q=88"
+    image: "/projects/the-hablis-chennai.jpg",
+    photoCredit: "Hablis Hotel Chennai"
   },
 
   {
@@ -236,8 +236,8 @@ export const projects = [
     productUsed: "Synthetic Thatch",
     description:
       "Synthetic thatch supplied for a luxury glamping resort in Mulshi, Pune.",
-    image:
-      "https://images.unsplash.com/photo-1600566753151-384129cf4e3e?auto=format&fit=crop&w=1800&q=88"
+    image: "/projects/glamping-resort-mulshi.jpg",
+    photoCredit: "Abhishek Pathak, CC BY-SA 3.0, via Wikimedia Commons"
   },
 
   {
@@ -262,8 +262,8 @@ export const projects = [
     productUsed: "Engineering Wood Flooring",
     description:
       "Engineering wood flooring supplied for Piramal Revanta in Mulund.",
-    image:
-      "https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1800&q=88"
+    image: "/projects/piramal-revanta-mulund.jpg",
+    photoCredit: "Piramal Realty"
   },
 
   {
@@ -275,8 +275,8 @@ export const projects = [
     productUsed: "Engineering Wood Flooring",
     description:
       "Engineering wood flooring supplied for Piramal's Mahalaxmi project.",
-    image:
-      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1800&q=88"
+    image: "/projects/piramal-mahalaxmi.jpg",
+    photoCredit: "Piramal Realty"
   },
 
   {
