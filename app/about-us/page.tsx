@@ -17,7 +17,7 @@ import {
   StackCards,
   Stagger
 } from "@/components/motion";
-import { collections } from "@/lib/content";
+
 
 const journey = [
   ["2001", "International procurement & sourcing", "The international trade journey began with procurement and sourcing for projects."],
@@ -25,7 +25,12 @@ const journey = [
   ["Evolution", "GS Woods", "International sourcing, OEM manufacturing and project-specific procurement."],
   ["Today", "TerraNova", "A dedicated platform for project-led sourcing and procurement."]
 ];
-const journeyImages = [collections[8].image, collections[6].image, collections[0].image, collections[3].image];
+const journeyImages = [
+  "/projects/taj-cidade-de-goa.jpg",
+  "/projects/the-hablis-chennai.jpg",
+  "/projects/piramal-revanta-mulund.jpg",
+  "/projects/piramal-mahalaxmi.jpg"
+];
 const priorities = [
   { kicker: "01", title: "Design intent", body: "The architect and designer have a defined vision for the material, finish, appearance and overall design language of the project." },
   { kicker: "02", title: "Technical requirements", body: "The technical team and PMC require specified parameters, performance standards, quality and durability." },
@@ -53,8 +58,8 @@ export default function AboutUsPage() {
             TerraNova Finishing Materials was created from more than 25 years of experience in international trade, project procurement and sourcing.
           </p>
         }
-        image="https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=2000&q=88"
-        imageAlt="Architectural sourcing and procurement planning"
+        image="/projects/taj-convention-goa.jpg"
+        imageAlt="Deck terrace at Taj Cidade de Goa Horizon at sunset"
       />
 
       {/* ═══ Buyer's perspective ═════════════════════════════ */}

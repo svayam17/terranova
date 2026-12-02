@@ -1,5 +1,4 @@
-export const heroImage =
-  "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2400&q=90";
+export const heroImage = "/projects/hyatt-regency-dehradun.jpg";
 
 export const collections = [
   {

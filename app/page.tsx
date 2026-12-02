@@ -117,7 +117,7 @@ export default function Home() {
               animate={{ scale: 1 }}
               transition={{ duration: 2.6, ease, delay: Math.max(0, intro - 0.55) }}
             >
-              <Image src={heroImage} alt="Refined architectural interior with stone and warm light" fill priority sizes="100vw" className="object-cover" />
+              <Image src={heroImage} alt="Sky pool at Hyatt Regency Dehradun" fill priority sizes="100vw" className="object-cover" />
             </motion.div>
           </motion.div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(17,17,17,0.62)_0%,rgba(17,17,17,0.22)_32%,rgba(17,17,17,0.42)_62%,rgba(17,17,17,0.9)_100%)]" />
@@ -187,15 +187,15 @@ export default function Home() {
             <div className="grid-12 mt-24 gap-y-16 md:mt-36">
               <div className="relative col-span-12 md:col-span-6">
                 <ClipImage
-                  src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1500&q=88"
-                  alt="Luxury interior architectural detail"
+                  src="/projects/jaagir-manor-dudhwa.jpg"
+                  alt="Interior at Jaagir Manor Dudhwa"
                   className="aspect-[4/5] w-[84%]"
                   sizes="(min-width: 768px) 45vw, 90vw"
                   parallax={12}
                 />
                 <ClipImage
-                  src={collections[8].image}
-                  alt="Marbles and stones material detail"
+                  src="/projects/cheval-blanc-randheli.jpg"
+                  alt="Aerial view of Cheval Blanc Randheli, Maldives"
                   className="absolute -bottom-14 right-0 aspect-[3/4] w-[44%] border-[10px] border-ivory"
                   sizes="(min-width: 768px) 20vw, 40vw"
                   parallax={26}

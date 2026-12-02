@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { collections, heroImage } from "@/lib/content";
+import { heroImage } from "@/lib/content";
 import { useIntroDelay } from "@/components/PageTransition";
 
 const navLinks = [
@@ -22,12 +22,12 @@ const navLinks = [
 /* An image for each menu entry, drawn from the site's own photography. */
 const menuImages = [
   heroImage,
-  "https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1400&q=88",
-  "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1500&q=88",
-  collections[0].image,
-  collections[6].image,
-  collections[3].image,
-  collections[5].image
+  "/projects/taj-convention-goa.jpg",
+  "/projects/jaagir-manor-dudhwa.jpg",
+  "/projects/cheval-blanc-randheli.jpg",
+  "/projects/taj-cidade-de-goa.jpg",
+  "/projects/piramal-mahalaxmi.jpg",
+  "/projects/glamping-resort-mulshi.jpg"
 ];
 
 const ease = [0.16, 1, 0.3, 1] as const;
