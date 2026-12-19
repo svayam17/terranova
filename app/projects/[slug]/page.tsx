@@ -1,8 +1,18 @@
-import Image from "next/image";
+import Image from "@/components/SmartImage";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { notFound, redirect } from "next/navigation";
-import { projects } from "@/lib/content";
+import { notFound, permanentRedirect } from "next/navigation";
+import { projects, subcollectionDetails } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
+import {
+  absoluteUrl,
+  breadcrumbJsonLd,
+  collectionForProject,
+  orgId,
+  pageMeta,
+  lower,
+  placeShort
+} from "@/lib/site";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import ProjectHero from "@/components/ProjectHero";
@@ -23,20 +33,31 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }) {
   const project = projects.find((item) => item.slug === params.slug);
   if (!project) return {};
-  return {
-    title: `${project.name} | Terra Nova`,
-    description: project.description
-  };
+  return pageMeta({
+    title: project.name.includes(placeShort(project.location))
+      ? `${project.name}: ${project.productUsed}`
+      : `${project.name}, ${placeShort(project.location)}: ${project.productUsed}`,
+    description: `${project.description} Sourced and supplied by Terra Nova, ${project.location}.`,
+    path: `/projects/${project.slug}`,
+    image: project.image,
+    imageAlt: project.name
+  });
 }
 
 export default function ProjectPage({ params }: { params: { slug: string } }) {
   const legacySlug = legacyProjectSlugs[params.slug];
-  if (legacySlug) redirect(`/projects/${legacySlug}`);
+  if (legacySlug) permanentRedirect(`/projects/${legacySlug}`);
 
   const index = projects.findIndex((item) => item.slug === params.slug);
   const project = projects[index];
   if (!project) notFound();
   const next = projects[(index + 1) % projects.length];
+  const collection = collectionForProject(project);
+  // Spec line for the product if we have one, matched loosely ("Glass Mosaics" → "Glass Mosaic").
+  const spec = Object.entries(subcollectionDetails).find(([name]) =>
+    project.productUsed.toLowerCase().includes(name.toLowerCase().replace(/s$/, ""))
+  )?.[1].spec;
+  const sameCategory = projects.filter((p) => p.category === project.category && p.slug !== project.slug).slice(0, 3);
 
   // Empty fields (e.g. year) are omitted rather than shown blank.
   const facts = [
@@ -49,6 +70,34 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
 
   return (
     <main className="bg-ivory text-charcoal">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            ["Projects", "/projects"],
+            [project.name, `/projects/${project.slug}`]
+          ]),
+          {
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            "@id": `${absoluteUrl(`/projects/${project.slug}`)}#project`,
+            name: `${project.name}: ${project.productUsed}`,
+            headline: `${project.productUsed} for ${project.name}`,
+            description: project.description,
+            url: absoluteUrl(`/projects/${project.slug}`),
+            image: absoluteUrl(project.image),
+            genre: "Project reference",
+            about: [
+              { "@type": "Place", name: project.name, address: project.location },
+              { "@type": "Thing", name: project.productUsed }
+            ],
+            locationCreated: { "@type": "Place", name: project.location },
+            creator: { "@id": orgId },
+            ...(project.photoCredit
+              ? { "image": { "@type": "ImageObject", url: absoluteUrl(project.image), creditText: project.photoCredit } }
+              : {})
+          }
+        ]}
+      />
       <Header variant="dark" />
 
       <ProjectHero
@@ -79,6 +128,46 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               <p className="t-small pt-5 text-charcoal/50">Photo: {project.photoCredit}</p>
             ) : null}
           </Stagger>
+        </div>
+      </section>
+
+      {/* Plain-language summary plus links into the matching collection and related work */}
+      <section className="frame pb-24 md:pb-32">
+        <div className="grid-12 gap-y-12 border-t border-charcoal/16 pt-14">
+          <div className="col-span-12 md:col-span-6">
+            <RunHead>What Terra Nova supplied</RunHead>
+            <h2 className="t-h2 mt-6">
+              {project.productUsed} for {project.name}
+            </h2>
+            <p className="t-body mt-6 max-w-xl text-charcoal/80">
+              Terra Nova sourced and supplied {lower(project.productUsed)} for {project.name} in {project.location}.
+              {spec ? ` ${spec}` : ""} The material was matched to the project&apos;s design intent, technical
+              requirements and budget, then procured and delivered through Terra Nova&apos;s sourcing network.
+            </p>
+            {collection && (
+              <Link href={`/products/${collection.slug}`} className="link-u mt-8 inline-flex text-charcoal/75">
+                See the {lower(collection.name)} collection <ArrowUpRight size={14} />
+              </Link>
+            )}
+          </div>
+          {sameCategory.length > 0 && (
+            <div className="col-span-12 md:col-span-5 md:col-start-8">
+              <RunHead>More {lower(project.category)} projects</RunHead>
+              <ul className="mt-6 border-t border-charcoal/12">
+                {sameCategory.map((p) => (
+                  <li key={p.slug} className="border-b border-charcoal/12">
+                    <Link href={`/projects/${p.slug}`} className="group flex items-baseline justify-between gap-6 py-5">
+                      <span>
+                        <span className="t-h3 block transition-colors group-hover:text-bronze">{p.name}</span>
+                        <span className="t-small mt-1 block text-charcoal/55">{p.productUsed} · {p.location}</span>
+                      </span>
+                      <ArrowUpRight size={18} className="shrink-0 text-charcoal/40 transition-colors group-hover:text-bronze" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </section>
 

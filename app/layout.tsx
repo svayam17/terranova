@@ -4,6 +4,9 @@ import { Cormorant_Garamond, Inter } from "next/font/google";
 import PageTransition from "@/components/PageTransition";
 import SmoothScroll from "@/components/SmoothScroll";
 import { Cursor } from "@/components/motion";
+import JsonLd from "@/components/JsonLd";
+import EnquiryCard from "@/components/EnquiryCard";
+import { organizationJsonLd, site } from "@/lib/site";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -18,10 +21,27 @@ const inter = Inter({
   variable: "--font-inter"
 });
 
+const defaultDescription =
+  "Terra Nova sources and imports wood flooring, decking, cladding, carpet, mosaics and marble for hotels and developments in India. 25+ years, 12+ countries.";
+
 export const metadata: Metadata = {
-  title: "Terra Nova | Global Luxury Materials Studio",
-  description:
-    "Premium wood flooring, decking, cladding, and bespoke sourcing solutions for hospitality, real estate, and luxury developments."
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Imported Flooring & Finishing Materials Sourcing in India | Terra Nova",
+    template: "%s | Terra Nova"
+  },
+  description: defaultDescription,
+  applicationName: site.name,
+  openGraph: {
+    type: "website",
+    siteName: site.name,
+    locale: "en_IN",
+    title: "Terra Nova | Project-led sourcing of flooring and finishing materials",
+    description: defaultDescription,
+    images: [{ url: `${site.url}${site.ogImage}`, width: 2200, height: 1467, alt: "Hyatt Regency Dehradun, a Terra Nova project" }]
+  },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: false }
 };
 
 export default function RootLayout({
@@ -30,7 +50,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         <Script id="extension-attribute-cleanup" strategy="beforeInteractive">
           {`
@@ -66,9 +86,11 @@ export default function RootLayout({
         </Script>
       </head>
       <body className={`${cormorant.variable} ${inter.variable}`} suppressHydrationWarning>
+        <JsonLd data={organizationJsonLd()} />
         <SmoothScroll />
         <Cursor />
         <PageTransition>{children}</PageTransition>
+        <EnquiryCard />
       </body>
     </html>
   );

@@ -432,6 +432,11 @@ textarea {
   animation: fade 1.2s var(--ease) 0.85s forwards;
 }
 
+@keyframes tn-timer {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
 @keyframes rise {
   to {
     transform: translateY(0);

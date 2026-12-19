@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/SmartImage";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -9,7 +9,13 @@ import { RunHead } from "@/components/Editorial";
 import { ClipImage, Reveal, SplitText, Stagger, ease } from "@/components/motion";
 import { useIntroDelay } from "@/components/PageTransition";
 
-export default function CategoryDetailClient({ collection }: { collection: Collection }) {
+export default function CategoryDetailClient({
+  collection,
+  children
+}: {
+  collection: Collection;
+  children?: React.ReactNode;
+}) {
   const intro = useIntroDelay();
   const reduce = useReducedMotion();
   const index = collections.findIndex((c) => c.slug === collection.slug);
@@ -93,6 +99,8 @@ export default function CategoryDetailClient({ collection }: { collection: Colle
           </div>
         </section>
       )}
+
+      {children}
 
       {/* Next collection */}
       <Link href={`/products/${next.slug}`} data-cursor="Next" className="group relative block overflow-hidden bg-charcoal text-ivory">

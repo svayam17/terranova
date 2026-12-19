@@ -5,6 +5,7 @@ import { ArrowUp, ArrowUpRight } from "lucide-react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { Magnetic } from "@/components/motion";
+import { site } from "@/lib/site";
 
 const letters = "Terra Nova".split("");
 
@@ -43,9 +44,13 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
 
         <div className="frame pt-16">
           <div className="grid-12 gap-y-12">
-            <p className="col-span-12 max-w-sm font-serif text-[1.4rem] leading-snug text-ivory/70 md:col-span-4">
-              Global luxury sourcing studio for wood flooring, decking, cladding, and bespoke architectural surfaces.
-            </p>
+            <div className="col-span-12 md:col-span-4">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/terranova-mark.svg" alt="Terra Nova logo" width={56} height={56} className="mb-7 h-14 w-14" />
+              <p className="max-w-sm font-serif text-[1.4rem] leading-snug text-ivory/70">
+                Global luxury sourcing studio for wood flooring, decking, cladding, and bespoke architectural surfaces.
+              </p>
+            </div>
 
             <nav aria-label="Footer" className="col-span-6 md:col-span-2 md:col-start-6">
               <ul className="space-y-3 text-sm text-ivory/60">
@@ -65,13 +70,19 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
             <ul className="col-span-6 space-y-3 text-sm text-ivory/60 md:col-span-2">
               <li><Link href="/contact-us" className="transition-colors hover:text-ivory">Contact Us</Link></li>
               <li><Link href="/testimonials-blog" className="transition-colors hover:text-ivory">Testimonials / Blog</Link></li>
-              <li><a href="#" className="transition-colors hover:text-ivory">Instagram</a></li>
-              <li><a href="#" className="transition-colors hover:text-ivory">LinkedIn</a></li>
+              <li><Link href="/faq" className="transition-colors hover:text-ivory">FAQ</Link></li>
+              {site.social.instagram && (
+                <li><a href={site.social.instagram} rel="me noopener" target="_blank" className="transition-colors hover:text-ivory">Instagram</a></li>
+              )}
+              {site.social.linkedin && (
+                <li><a href={site.social.linkedin} rel="me noopener" target="_blank" className="transition-colors hover:text-ivory">LinkedIn</a></li>
+              )}
             </ul>
 
             <ul className="col-span-12 space-y-3 text-sm md:col-span-3 md:col-start-10">
-              <li><a href="mailto:amit@gswoods.com" className="link-u text-ivory/85">amit@gswoods.com</a></li>
-              <li><a href="tel:+919867185966" className="link-u text-ivory/85">+91 98671 85966</a></li>
+              <li className="text-ivory/50">{site.legalName}</li>
+              <li><a href={`mailto:${site.email}`} className="link-u text-ivory/85">{site.email}</a></li>
+              <li><a href={`tel:${site.phoneHref}`} className="link-u text-ivory/85">{site.phone}</a></li>
             </ul>
           </div>
 
@@ -97,7 +108,7 @@ export default function Footer({ cta = true }: { cta?: boolean }) {
           </motion.p>
 
           <div className="mt-4 flex items-center justify-between border-t border-ivory/12 py-7 text-xs text-ivory/40">
-            <p>Copyright 2026 Terra Nova. All rights reserved.</p>
+            <p>© {new Date().getFullYear()} {site.legalName} All rights reserved.</p>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}

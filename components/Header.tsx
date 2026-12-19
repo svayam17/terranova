@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/SmartImage";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { heroImage } from "@/lib/content";
+import { site } from "@/lib/site";
 import { useIntroDelay } from "@/components/PageTransition";
 
 const navLinks = [
@@ -94,7 +95,9 @@ export default function Header({ variant = "light" }: HeaderProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, ease, delay: intro + 0.05 }}
         >
-          <Link href="/" className="group relative z-10 flex items-baseline gap-3" aria-label="Terra Nova, home">
+          <Link href="/" className="group relative z-10 flex items-center gap-3 md:gap-3.5" aria-label="Terra Nova, home">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/terranova-mark.svg" alt="" aria-hidden width={40} height={40} className="h-8 w-8 shrink-0 md:h-10 md:w-10" />
             <span className="font-serif text-[1.7rem] leading-none tracking-[0.04em] md:text-[2.05rem]">Terra Nova</span>
           </Link>
 
@@ -227,8 +230,8 @@ export default function Header({ variant = "light" }: HeaderProps) {
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.6, delay: 0.6 }}
               >
-                <a href="mailto:amit@gswoods.com" className="hover:text-ivory">amit@gswoods.com</a>
-                <a href="tel:+919867185966" className="hover:text-ivory">+91 98671 85966</a>
+                <a href={`mailto:${site.email}`} className="hover:text-ivory">{site.email}</a>
+                <a href={`tel:${site.phoneHref}`} className="hover:text-ivory">{site.phone}</a>
                 <a href="#" className="hover:text-ivory">Instagram</a>
                 <a href="#" className="hover:text-ivory">LinkedIn</a>
               </motion.div>

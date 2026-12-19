@@ -1,10 +1,12 @@
-import Image from "next/image";
+import Image from "@/components/SmartImage";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import { RunHead } from "@/components/Editorial";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, orgId, pageMeta, site } from "@/lib/site";
 import {
   ClipImage,
   Counter,
@@ -31,6 +33,14 @@ const journeyImages = [
   "/projects/piramal-revanta-mulund.jpg",
   "/projects/piramal-mahalaxmi.jpg"
 ];
+const glance: [string, string][] = [
+  ["Company", "TerraNova Finishing Materials Pvt. Ltd., trading as Terra Nova"],
+  ["Director", `${site.director}`],
+  ["Experience", "International procurement since 2001, then GS Stones (2008) and GS Woods"],
+  ["Sourcing countries", "12+, including China, Indonesia, Vietnam, Malaysia, Thailand and Europe"],
+  ["Materials", "Flooring, decking, cladding, carpet, mosaics, roofing, marble and stone, blinds"],
+  ["Clients", "Architects, interior designers, developers, project owners and PMCs"]
+];
 const priorities = [
   { kicker: "01", title: "Design intent", body: "The architect and designer have a defined vision for the material, finish, appearance and overall design language of the project." },
   { kicker: "02", title: "Technical requirements", body: "The technical team and PMC require specified parameters, performance standards, quality and durability." },
@@ -40,14 +50,23 @@ const evaluate = ["Design", "Technical specification", "Quantity", "Timeline", "
 const source = ["Product", "Manufacturing partner", "Country", "Manufacturing approach", "Procurement route"];
 const capabilities = ["25+ years of international trade experience", "12+ countries of sourcing experience", "Multi-product procurement capabilities", "OEM and custom manufacturing", "Manufacturing partner evaluation", "Production and quality control", "International procurement and import", "Project delivery and execution"];
 
-export const metadata = {
-  title: "About Us | Terra Nova",
-  description: "Terra Nova is a project-led sourcing platform built on 25+ years of buyer experience, international trade, and a requirement-first approach to procurement."
-};
+export const metadata = pageMeta({
+  title: "About Us: 25+ Years of International Material Sourcing",
+  description:
+    "TerraNova Finishing Materials grew from international procurement begun in 2001, through GS Stones and GS Woods. Requirement-first sourcing across 12+ countries.",
+  path: "/about-us",
+  image: "/projects/taj-convention-goa.jpg"
+});
 
 export default function AboutUsPage() {
   return (
     <main className="bg-ivory text-charcoal">
+      <JsonLd
+        data={[
+          { "@context": "https://schema.org", "@type": "AboutPage", url: `${site.url}/about-us`, about: { "@id": orgId } },
+          breadcrumbJsonLd([["About", "/about-us"]])
+        ]}
+      />
       <Header variant="light" />
 
       <PageHero
@@ -61,6 +80,19 @@ export default function AboutUsPage() {
         image="/projects/taj-convention-goa.jpg"
         imageAlt="Deck terrace at Taj Cidade de Goa Horizon at sunset"
       />
+
+      {/* ═══ At a glance: plain facts for buyers and search engines ═══ */}
+      <section className="frame pt-8 md:pt-12">
+        <Reveal><RunHead>Terra Nova at a glance</RunHead></Reveal>
+        <dl className="mt-10 grid border-t border-charcoal/16 sm:grid-cols-2 lg:grid-cols-3">
+          {glance.map(([label, value]) => (
+            <div key={label} className="border-b border-charcoal/12 py-6 sm:pr-10">
+              <dt className="t-small text-charcoal/55">{label}</dt>
+              <dd className="t-body mt-2 text-charcoal/85">{value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
 
       {/* ═══ Buyer's perspective ═════════════════════════════ */}
       <section className="frame spread">
@@ -94,7 +126,7 @@ export default function AboutUsPage() {
                   <p className="t-body mt-4 max-w-sm">{text}</p>
                 </div>
                 <div className="relative hidden aspect-[3/4] overflow-hidden bg-sand md:block">
-                  <Image src={journeyImages[i]} alt="" fill loading="eager" sizes="20vw" className="object-cover" />
+                  <Image src={journeyImages[i]} alt="" fill sizes="20vw" className="object-cover" />
                 </div>
               </div>
             </article>

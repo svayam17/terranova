@@ -5,7 +5,7 @@
  * Every primitive respects prefers-reduced-motion and degrades to static.
  */
 
-import Image from "next/image";
+import Image from "@/components/SmartImage";
 import Link from "next/link";
 import {
   animate,
@@ -248,17 +248,28 @@ export function Counter({ to, suffix = "", className = "" }: { to: number; suffi
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const reduce = useReducedMotion();
-  const [value, setValue] = useState(reduce ? to : 0);
+  // The server renders the final number, so crawlers and no-JS readers see "25+", not "0+".
+  // The count-up only resets to 0 in the browser while the number is still off-screen.
+  const [value, setValue] = useState(to);
+  const [armed, setArmed] = useState(false);
 
   useEffect(() => {
-    if (!inView || reduce) return;
+    if (reduce || inView) return;
+    setValue(0);
+    setArmed(true);
+    // Only arm once, on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  useEffect(() => {
+    if (!inView || reduce || !armed) return;
     const controls = animate(0, to, {
       duration: 2.2,
       ease,
       onUpdate: (v) => setValue(Math.round(v))
     });
     return () => controls.stop();
-  }, [inView, reduce, to]);
+  }, [inView, reduce, to, armed]);
 
   return (
     <span ref={ref} className={className}>

@@ -6,11 +6,15 @@ import PageHero from "@/components/PageHero";
 import { RunHead } from "@/components/Editorial";
 import { ClipImage, HoverList, Magnetic, Reveal, SplitText } from "@/components/motion";
 import { collections } from "@/lib/content";
+import JsonLd from "@/components/JsonLd";
+import { absoluteUrl, breadcrumbJsonLd, pageMeta } from "@/lib/site";
 
-export const metadata = {
-  title: "Products | TerraNova",
-  description: "Material collections and editorial catalogue for project-led sourcing."
-};
+export const metadata = pageMeta({
+  title: "Flooring, Decking, Cladding, Carpet & Stone Collections",
+  description:
+    "Ten material collections sourced for projects in India: wood, vinyl and cork flooring, outdoor decking, cladding, carpet, mosaics, roofing, marble and stone, and window blinds.",
+  path: "/products"
+});
 
 /* Gallery rhythm: wide, tall, tall, wide … so ten plates read as spreads. */
 const rhythm = [
@@ -23,6 +27,22 @@ const rhythm = [
 export default function ProductsPage() {
   return (
     <main className="bg-ivory text-charcoal">
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([["Products", "/products"]]),
+          {
+            "@context": "https://schema.org",
+            "@type": "ItemList",
+            name: "Terra Nova material collections",
+            itemListElement: collections.map((c, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: c.name,
+              url: absoluteUrl(`/products/${c.slug}`)
+            }))
+          }
+        ]}
+      />
       <Header variant="light" />
 
       <PageHero

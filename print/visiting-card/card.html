@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terra Nova visiting card: print file</title>
+<!--
+  Terra Nova visiting card, print source.
+  Trim size 88.9 x 50.8 mm (3.5 x 2 in). Bleed 3 mm each side, so each page is 94.9 x 56.8 mm.
+  Keep text 4 mm inside the trim. Page 1 = front (brand side), page 2 = back (contact side).
+  Open with #guides to see trim (red) and safe-area (blue) lines; never print with guides.
+  Colours and type follow the Terra Nova company profile 2026.
+-->
+<style>
+  @font-face { font-family: "Cormorant"; src: url("fonts/cormorant-garamond.woff2") format("woff2"); font-weight: 300 700; font-style: normal; }
+  @font-face { font-family: "Cormorant"; src: url("fonts/cormorant-garamond-italic.woff2") format("woff2"); font-weight: 300 700; font-style: italic; }
+  @font-face { font-family: "Inter"; src: url("fonts/inter.woff2") format("woff2"); font-weight: 100 900; }
+
+  :root {
+    --bleed: 3mm;
+    --espresso: #2B2219;
+    --umber: #3A3024;
+    --bronze-glow: #4A3C2D;
+    /* accents: brand-kit Brass #B08A4A, tuned per background */
+    --walnut: #8E6B35;       /* lines and small caps on cream (deeper brass, for legibility) */
+    --walnut-lit: #B08A4A;   /* hairlines on the dark brown (brand Brass) */
+    --walnut-pale: #D9B98A;  /* text on the dark brown */
+    --ivory: #F3ECDF;
+    --paper: #F2EBDE;
+    --muted: #B9A47F;
+  }
+  @page { size: 94.9mm 56.8mm; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: #777; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { display: flex; flex-direction: column; align-items: center; gap: 8mm; padding: 8mm 0; }
+  @media print { html, body { background: none; } body { display: block; padding: 0; } }
+
+  .page { position: relative; width: 94.9mm; height: 56.8mm; overflow: hidden; break-after: page; }
+  .page:last-child { break-after: auto; }
+  /* the finished card area inside the bleed */
+  .trim { position: absolute; left: var(--bleed); top: var(--bleed); width: 88.9mm; height: 50.8mm; }
+
+  .caps { font-family: "Inter", sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: 0.3em; }
+
+  /* ---------- FRONT ---------- */
+  .front { background: radial-gradient(ellipse 70% 80% at 50% 44%, var(--bronze-glow) 0%, var(--umber) 52%, var(--espresso) 100%); }
+  .front .frame { position: absolute; border: 0.2mm solid var(--walnut-lit); }
+  .front .frame.outer { inset: 3.6mm; }
+  .front .frame.inner { inset: 4.5mm; opacity: 0.85; }
+  .front .lockup { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding-top: 0.6mm; }
+  .front .mark { width: 11.5mm; height: 11.5mm; }
+  .front .name { margin-top: 3.6mm; font-family: "Cormorant", serif; font-weight: 600; font-size: 13.5pt; line-height: 1; letter-spacing: 0.34em; margin-right: -0.34em; color: var(--ivory); }
+  .front .legal { margin-top: 1.7mm; font-size: 4.6pt; color: var(--muted); letter-spacing: 0.34em; margin-right: -0.34em; }
+  .front .rule { width: 9mm; height: 0.2mm; background: var(--walnut-lit); margin-top: 3.2mm; }
+  .front .tagline { margin-top: 2.4mm; font-family: "Cormorant", serif; font-style: italic; font-weight: 400; font-size: 7.6pt; line-height: 1.22; color: var(--walnut-pale); }
+
+  /* ---------- BACK ---------- */
+  .back { background: var(--paper); color: var(--espresso); }
+  .back .brand { position: absolute; left: 6mm; top: 5.6mm; display: flex; align-items: center; gap: 1.8mm; }
+  .back .brand svg { width: 5.4mm; height: 5.4mm; }
+  .back .brand span { font-family: "Cormorant", serif; font-weight: 600; font-size: 7pt; letter-spacing: 0.3em; line-height: 1; }
+  .back .person { position: absolute; left: 6mm; top: 15.2mm; }
+  .back .person h1 { font-family: "Cormorant", serif; font-weight: 500; font-size: 15.5pt; line-height: 1; letter-spacing: 0.01em; }
+  .back .person p { margin-top: 1.6mm; font-size: 4.8pt; color: var(--walnut); }
+  .back .rule { position: absolute; left: 6mm; top: 25.6mm; width: 9mm; height: 0.2mm; background: var(--walnut); }
+  .back .contact { position: absolute; left: 6mm; top: 28.4mm; list-style: none; font-family: "Inter", sans-serif; font-size: 6.2pt; line-height: 1; }
+  .back .contact li { display: flex; align-items: baseline; height: 3.55mm; }
+  .back .contact b { width: 3.4mm; font-weight: 500; font-size: 4.6pt; letter-spacing: 0.1em; color: var(--walnut); }
+  .back .qr { position: absolute; right: 6mm; top: 15.6mm; width: 15.5mm; text-align: center; }
+  .back .qr img { display: block; width: 15.5mm; height: 15.5mm; }
+  .back .qr span { display: block; margin-top: 1.7mm; font-size: 4.2pt; letter-spacing: 0.24em; margin-right: -0.24em; color: var(--walnut); white-space: nowrap; }
+  /* the brochure's footer strip */
+  .back .strip { position: absolute; left: calc(-1 * var(--bleed)); right: calc(-1 * var(--bleed)); top: 42.6mm; bottom: calc(-1 * var(--bleed)); background: var(--umber); border-top: 0.25mm solid var(--walnut-lit); }
+  .back .strip p { position: absolute; left: 0; right: 0; top: 2.5mm; text-align: center; font-size: 4.3pt; letter-spacing: 0.12em; color: #D9CCB6; white-space: nowrap; }
+  .back .strip i { font-style: normal; color: var(--walnut-lit); padding: 0 1mm; }
+
+  /* ---------- guides (screen only, open with #guides) ---------- */
+  .guides .trim::after { content: ""; position: absolute; inset: 0; outline: 0.15mm dashed #e0245e; pointer-events: none; z-index: 5; }
+  .guides .trim::before { content: ""; position: absolute; inset: 4mm; outline: 0.15mm dashed #2a7de1; pointer-events: none; z-index: 5; }
+  @media print { .guides .trim::after, .guides .trim::before { display: none; } }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <!-- Gold logo, as in the company profile. Front: full brochure gradient.
+           Back: a slightly deeper version so it holds up on cream. -->
+      <linearGradient id="tn-walnut-lit" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#A9853F"/>
+        <stop offset="0.48" stop-color="#E9D597"/>
+        <stop offset="1" stop-color="#9F7A37"/>
+      </linearGradient>
+      <linearGradient id="tn-walnut" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#9F7A37"/>
+        <stop offset="0.48" stop-color="#D4B577"/>
+        <stop offset="1" stop-color="#8E6B30"/>
+      </linearGradient>
+      <g id="tn-mark">
+        <path fill-rule="evenodd" d="M0 0H100V100H0Z M6.5 6.4V95.6H93.6V6.4Z"/>
+        <rect x="6.5" y="24.4" width="67.9" height="6.6"/>
+        <rect x="67.9" y="24.4" width="6.5" height="59.6"/>
+        <rect x="32.9" y="31" width="6.1" height="64.8"/>
+        <path d="M39 92.6C47.667 88.333 57.3 85.467 67.9 84H74.4V82.4C80.8 81.867 87.2 81.533 93.6 81.4V87.6C77.867 87.6 63.167 90.267 49.5 95.6H39Z"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- FRONT -->
+  <section class="page front" aria-label="Front">
+    <div class="trim">
+      <div class="frame outer"></div>
+      <div class="frame inner"></div>
+      <div class="lockup">
+        <svg class="mark" viewBox="0 0 100 100"><use href="#tn-mark" fill="url(#tn-walnut-lit)"/></svg>
+        <div class="name">TERRA NOVA</div>
+        <div class="legal caps">Finishing Materials Pvt. Ltd.</div>
+        <div class="rule"></div>
+        <div class="tagline">Architecting project profitability<br>through strategic sourcing.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACK -->
+  <section class="page back" aria-label="Back">
+    <div class="trim">
+      <div class="brand">
+        <svg viewBox="0 0 100 100"><use href="#tn-mark" fill="url(#tn-walnut)"/></svg>
+        <span>TERRA NOVA</span>
+      </div>
+
+      <div class="person">
+        <h1>Amit Mehta</h1>
+        <p class="caps">Director</p>
+      </div>
+      <div class="rule"></div>
+      <ul class="contact">
+        <li><b>T</b>+91 98671 85966</li>
+        <li><b>E</b>amit@terranovasourcing.in</li>
+        <li><b>W</b>terranovasourcing.in</li>
+      </ul>
+
+      <div class="qr">
+        <img src="qr.svg" alt="QR code to terranovasourcing.in">
+        <span class="caps">View projects</span>
+      </div>
+
+      <div class="strip">
+        <p class="caps">Global sourcing<i>|</i>Custom manufacturing<i>|</i>Imports<i>|</i>Project execution</p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    if (location.hash === "#guides") document.body.classList.add("guides");
+    // #front / #back show one side alone at trim size, for preview images
+    if (location.hash === "#front" || location.hash === "#back") {
+      const keep = location.hash.slice(1);
+      document.querySelectorAll(".page").forEach((p) => { if (!p.classList.contains(keep)) p.remove(); });
+      document.body.style.cssText = "padding:0;display:block;background:none";
+      const pg = document.querySelector(".page");
+      pg.style.cssText = "position:absolute;left:-3mm;top:-3mm";
+    }
+  </script>
+</body>
+</html>

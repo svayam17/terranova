@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/SmartImage";
 import Link from "next/link";
 import {
   AnimatePresence,
@@ -186,7 +186,7 @@ function Plate({ project, index, n, progress }: { project: Project; index: numbe
   return (
     <motion.div className="absolute inset-0" style={{ clipPath: clip, zIndex: index }}>
       <motion.div className="absolute inset-0" style={{ scale }}>
-        <Image src={project.image} alt={`${project.name} project`} fill sizes="100vw" loading="eager" className="object-cover" />
+        <Image src={project.image} alt={`${project.name} project`} fill sizes="100vw" className="object-cover" />
       </motion.div>
     </motion.div>
   );
